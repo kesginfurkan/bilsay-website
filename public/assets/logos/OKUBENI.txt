@@ -1,0 +1,12 @@
+Bu klasordeki yer tutucu dosyalari, kendi indirdiginiz gercek kurum
+logolariyla AYNI DOSYA ADLARINI kullanarak degistirin:
+
+  iski.png      -> ISKI logosu
+  palen.png     -> Palen Dogalgaz logosu
+  palgaz.png    -> Palgaz Dogalgaz logosu
+  izgaz.png     -> IZGAZ logosu
+  atasehir.png  -> Atasehir Belediyesi logosu
+  sedas.png     -> SEDAS logosu
+
+PNG yerine JPG kullanacaksaniz References.astro icindeki uzantilari da
+guncelleyin. Seffaf zeminli PNG en iyi sonucu verir.

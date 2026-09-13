@@ -1,0 +1,327 @@
+---
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ===== SEO Temel ===== -->
+  <title>Sky Enerji Mühendislik | İnşaat, Kentsel Dönüşüm ve Sayaç Okuma Hizmetleri</title>
+  <meta name="description" content="Sky Enerji (Sky Energy) — 2001'den beri İstanbul'da konut inşaatı, kentsel dönüşüm, elektrik-su-doğalgaz sayaç okuma hizmetleri ve yenilenebilir enerji danışmanlığı. Üsküdar merkezli güvenilir çözüm ortağınız.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.skyenerji.com/">
+  <meta name="author" content="Sky Enerji Mühendislik Ltd. Şti.">
+  <meta name="geo.region" content="TR-34">
+  <meta name="geo.placename" content="Üsküdar, İstanbul">
+
+  <!-- ===== Open Graph (Facebook, WhatsApp, LinkedIn paylaşımları) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sky Enerji Mühendislik">
+  <meta property="og:title" content="Sky Enerji Mühendislik | İnşaat, Kentsel Dönüşüm ve Sayaç Okuma">
+  <meta property="og:description" content="2001'den beri İstanbul'da konut inşaatı, kentsel dönüşüm, sayaç okuma hizmetleri ve yenilenebilir enerji danışmanlığı.">
+  <meta property="og:url" content="https://www.skyenerji.com/">
+  <meta property="og:image" content="https://www.skyenerji.com/assets/projects-1.jpg">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- ===== Twitter Card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sky Enerji Mühendislik">
+  <meta name="twitter:description" content="İnşaat, kentsel dönüşüm, sayaç okuma ve yenilenebilir enerji hizmetleri — Üsküdar, İstanbul.">
+  <meta name="twitter:image" content="https://www.skyenerji.com/assets/projects-1.jpg">
+
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+
+  <!-- ===== Yapısal Veri: Google'a şirketi tanıtır ===== -->
+  <script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": ["GeneralContractor", "LocalBusiness"],
+    "name": "Sky Enerji Mühendislik Ltd. Şti.",
+    "alternateName": ["Sky Energy", "Sky Enerji", "skyenerji"],
+    "url": "https://www.skyenerji.com/",
+    "logo": "https://www.skyenerji.com/assets/logo.png",
+    "image": "https://www.skyenerji.com/assets/projects-1.jpg",
+    "description": "2001'den beri inşaat, kentsel dönüşüm, elektrik-su-doğalgaz sayaç okuma hizmetleri ve yenilenebilir enerji danışmanlığı.",
+    "email": "hfkesgin@skyenerji.com",
+    "telephone": "+90 216 532 99 66",
+    "foundingDate": "2001",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ahmediye Mah. Halk Caddesi No:49 Kat:1",
+      "addressLocality": "Üsküdar",
+      "addressRegion": "İstanbul",
+      "postalCode": "34672",
+      "addressCountry": "TR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 41.0212, "longitude": 29.0169 },
+    "areaServed": ["İstanbul", "Kocaeli", "Sakarya", "Erzurum"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <slot />
+  <script is:inline>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('show');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('show');
+      });
+    });
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const allNavLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (scrollY >= top) current = sec.getAttribute('id');
+      });
+      allNavLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
+
+    // Project slider
+    let currentSlide = 0;
+    const totalSlides = 4;
+    const track = document.getElementById('projectsTrack');
+    const dots = document.querySelectorAll('.slider-dot');
+
+    function goToSlide(i) {
+      currentSlide = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    document.getElementById('prevBtn').addEventListener('click', () => { goToSlide((currentSlide - 1 + totalSlides) % totalSlides); });
+    document.getElementById('nextBtn').addEventListener('click', () => { goToSlide((currentSlide + 1) % totalSlides); });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(+dot.dataset.index));
+    });
+
+
+
+    // Sema sub-slider
+    (function() {
+      var track = document.getElementById('semaSubTrack');
+      if (!track) return;
+      var imgs = track.querySelectorAll('img');
+      var subDots = document.querySelectorAll('#semaSubDots .sema-sub-dot');
+      var cur = 0;
+      var total = imgs.length;
+      function goSub(i) {
+        cur = (i + total) % total;
+        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+        subDots.forEach(function(d, idx) { d.classList.toggle('active', idx === cur); });
+      }
+      document.getElementById('semaSubPrev').addEventListener('click', function(e) {
+        e.stopPropagation(); goSub(cur - 1);
+      });
+      document.getElementById('semaSubNext').addEventListener('click', function(e) {
+        e.stopPropagation(); goSub(cur + 1);
+      });
+      subDots.forEach(function(d, i) { d.addEventListener('click', function(e) { e.stopPropagation(); goSub(i); }); });
+    })();
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Count-up animation on scroll
+    (function(){
+      const els = Array.from(document.querySelectorAll('.countup'));
+      if (!els.length) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animate(el){
+        if (el.dataset.done === '1') return;
+        el.dataset.done = '1';
+
+        const target = parseInt(el.dataset.count || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = prefersReduced ? 0 : 1100;
+
+        if (duration === 0){
+          el.textContent = `${prefix}${target}${suffix}`;
+          return;
+        }
+
+        const start = performance.now();
+        const from = 0;
+
+        function tick(now){
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = Math.round(from + (target - from) * eased);
+          el.textContent = `${prefix}${val}${suffix}`;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e => {
+          if (e.isIntersecting) animateAndCountUp(e.target);
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .countup').forEach(el => io.observe(el));
+
+    window.addEventListener('load', function() {
+      var logoImg = document.querySelector('.logo-group img');
+      if (!logoImg) return;
+      function removeBg(img) {
+        var canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        var data = imageData.data;
+        for (var i = 0; i < data.length; i += 4) {
+          var r = data[i], g = data[i+1], b = data[i+2];
+          var brightness = (r + g + b) / 3;
+          if (brightness > 215) {
+            var alpha = Math.max(0, Math.round((255 - brightness) * 3.5));
+            data[i+3] = alpha;
+          }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        img.src = canvas.toDataURL('image/png');
+      }
+      if (logoImg.complete && logoImg.naturalWidth > 0) {
+        removeBg(logoImg);
+      } else {
+        logoImg.addEventListener('load', function() { removeBg(logoImg); });
+      }
+    });
+
+  /* ===== TR/EN dil motoru ===== */
+  (function () {
+    var EN = {"nav_home": "Home", "nav_services": "Services", "nav_about": "About", "nav_projects": "Projects", "nav_contact": "Contact", "hero_badge": "✦ 25+ Years of Experience", "hero_h1": "We Build <em>Homes</em> Where<br>Life Feels at Ease", "hero_p": "Your trusted partner in construction, energy and engineering. We build quality living spaces.", "hero_cta": "Contact Us", "svc_label": "What We Do", "svc_title": "Our Services", "about_label": "Who We Are", "about_title": "About Us", "proj_label": "Our Portfolio", "proj_title": "Our Projects", "ref_label": "Trusted Partners", "ref_title": "References", "contact_label": "Get in Touch", "contact_title": "Contact", "s1_h": "Pre-Construction Planning", "s1_p": "We deliver professional solutions for urban renewal and land-for-flat residential and commercial construction in Istanbul and surrounding provinces. We carry out revenue-sharing projects under Law No. 6306 and manage the entire process with our official certifications.", "s2_h": "Architectural Modelling", "s2_p": "After the draft design, we refine the project through detailing, models, material and colour selections — and bring it to life.", "s3_h": "Construction Management", "s3_p": "Our technical team provides professional management until construction is complete and every home and office is delivered to its owner.", "s4_h": "Meter Reading", "s4_p": "We carry out electricity, water and natural gas meter reading, billing, disconnection-reconnection, installation-removal, calibration and work-order processes with professional field teams.", "s5_h": "Renewable Energy", "s5_p": "We offer consultancy, feasibility, survey and contracting services in hydro, solar, wind, biomass and related fields.", "ai_p1": "Since <strong><span class=\"countup\" data-count=\"2001\">2001</span></strong> we have successfully delivered numerous projects in the <strong>energy</strong> and <strong>construction</strong> sectors.", "ai_p2": "While growing steadily in construction, we entered the energy sector in <strong><span class=\"countup\" data-count=\"2010\">2010</span></strong> and continue to develop our services with the same commitment to quality — aiming to create lasting value for society with every work we deliver.", "val_h": "Our Values", "chip1": "Integrity", "chip2": "Team Spirit", "chip3": "Innovation", "chip4": "Sustainability", "chip5": "Transparency", "chip6": "Excellence", "mis_h": "Our Mission", "mis_p": "To create lasting value for our stakeholders through the services we deliver, and to set an example of what is good and right.", "viz_h": "Our Vision", "viz_p": "We walk into the future with the strength of our past — because we have an ideal, and much to do to reach it.", "mtr_h": "Meter Reading Services", "mtr_p": "We carry out reading, billing, disconnection-reconnection, installation-removal and calibration of electricity, water and natural gas meters with our professional field teams.", "m_gas": "NATURAL GAS", "m_elec": "ELECTRICITY", "m_water": "WATER", "st1": "Qualified Staff", "st2": "Vehicles", "st3": "Founded", "st4": "Entered Energy Sector", "pr1_h": "Hamidiye Residences", "pr1_p": "A modern housing project under urban renewal in Ataşehir Esatpaşa: 128 flats, underground parking, an outdoor pool, a Turkish bath and 20,000 m² of construction area.", "pr2_h": "Meter Reading Services", "pr2_p": "In cooperation with İSKİ and İZGAZ, we provide water and natural gas meter reading, billing and subscription services with our professional team.", "pr3_h": "Kartepe Cristal Hotel", "pr3_p": "We completed the structural works of this five-star, 150-room hotel with 28,000 m² of construction area in İzmit Kartepe and delivered it to its investor.", "pr4_h": "Sema Apartment, Bulgurlu", "pr4_p": "A modern residential project completed in Üsküdar's Bulgurlu district — realised with refined architectural details, quality materials and meticulous workmanship.", "form_h": "Contact Form", "fl_name": "Your name", "fl_mail": "Your email *", "fl_subj": "Subject", "fl_msg": "Your message", "ph_name": "Full name", "ph_mail": "Email address", "ph_subj": "Subject", "ph_msg": "Your message", "btn_send": "Send", "office_h": "Head Office", "foot": "© 2026 Sky Enerji Mühendislik Ltd. Şti. — All rights reserved."};
+    var TR = {};
+    var MSG = { tr: 'Mesajınız gönderildi!', en: 'Your message has been sent!' };
+
+    /* TR metinleri tek kaynaktan (HTML) topla */
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (!(k in TR)) TR[k] = el.innerHTML;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (!(k in TR)) TR[k] = el.getAttribute('placeholder');
+    });
+
+    function setLang(lang) {
+      var D = lang === 'en' ? EN : TR;
+      document.documentElement.lang = lang;
+      window.__i18nFormMsg = MSG[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var v = D[el.getAttribute('data-i18n')];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+        var v = D[el.getAttribute('data-i18n-ph')];
+        if (v !== undefined) el.setAttribute('placeholder', v);
+      });
+      document.querySelectorAll('.lang-switch button').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-setlang') === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-setlang')); });
+    });
+
+    window.__i18nFormMsg = MSG.tr; /* varsayilan TR */
+  })();
+
+
+    /* ===== Iletisim formu: Web3Forms gonderimi + dogrulama ===== */
+    (function () {
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+      var durum = document.getElementById('formStatus');
+      var buton = form.querySelector('.btn-submit');
+      var MSGS = {
+        tr: { invalid: 'Lütfen geçerli bir e-posta adresi girin.',
+              empty:   'Lütfen zorunlu alanları doldurun.',
+              sending: 'Gönderiliyor…',
+              ok:      'Mesajınız iletildi! En kısa sürede dönüş yapacağız.',
+              err:     'Gönderim başarısız oldu. Lütfen tekrar deneyin veya hfkesgin@skyenerji.com adresine yazın.' },
+        en: { invalid: 'Please enter a valid email address.',
+              empty:   'Please fill in the required fields.',
+              sending: 'Sending…',
+              ok:      'Your message has been sent! We will get back to you shortly.',
+              err:     'Submission failed. Please try again or email hfkesgin@skyenerji.com.' }
+      };
+      function mesaj(tip, anahtar) {
+        var dil = document.documentElement.lang === 'en' ? 'en' : 'tr';
+        durum.textContent = MSGS[dil][anahtar];
+        durum.className = 'form-status ' + tip;
+      }
+      var EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ad = form.querySelector('[name="name"]').value.trim();
+        var eposta = form.querySelector('[name="email"]').value.trim();
+        var mesajAlan = form.querySelector('[name="message"]').value.trim();
+
+        if (!ad || !mesajAlan) { mesaj('err', 'empty'); return; }
+        if (!EPOSTA.test(eposta)) {
+          mesaj('err', 'invalid');
+          form.querySelector('[name="email"]').focus();
+          return;
+        }
+
+        mesaj('bekliyor', 'sending');
+        buton.disabled = true;
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (veri) {
+          if (veri.success) { mesaj('ok', 'ok'); form.reset(); }
+          else { mesaj('err', 'err'); }
+        })
+        .catch(function () { mesaj('err', 'err'); })
+        .finally(function () { buton.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>

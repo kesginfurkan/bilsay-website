@@ -1,0 +1,20 @@
+Asagidaki gorselleri kendi bilgisayarinizda indirip public/assets/ icine
+AYNI DOSYA ADIYLA koyun (Claude Code ile otomatik de indirilebilir):
+
+services-3.jpg  [İnşaat Öncesi Planlama]
+  https://static.wixstatic.com/media/c19c76_22d8ec47d1484b09a9c333e4141a12a0.jpg/v1/fill/w_600,h_460,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/c19c76_22d8ec47d1484b09a9c333e4141a12a0.jpg
+
+services-4.jpg  [Mimari Modelleme]
+  https://static.wixstatic.com/media/b31d0e84cb714761b2b1f06c305023c7.jpg/v1/fill/w_600,h_460,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/b31d0e84cb714761b2b1f06c305023c7.jpg
+
+services-5.jpg  [Yapım Yönetimi]
+  https://static.wixstatic.com/media/9e456adff0ee4a2c847cfd67a62454a3.jpg/v1/fill/w_600,h_460,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/9e456adff0ee4a2c847cfd67a62454a3.jpg
+
+projects-7.jpg  [Hamidiye Konutları]
+  https://static.wixstatic.com/media/6d2a1a_8a5261bd7e6c44e3ae40849e67fd9476~mv2.jpg/v1/fit/w_1200,h_840,q_90,enc_avif,quality_auto/6d2a1a_8a5261bd7e6c44e3ae40849e67fd9476~mv2.jpg
+
+projects-8.jpg  [Sayaç Okuma Hizmetleri]
+  https://static.wixstatic.com/media/6d2a1a_2aebab806d2641498ff4ce24b831b879~mv2.jpg/v1/fit/w_1200,h_600,q_90,enc_avif,quality_auto/6d2a1a_2aebab806d2641498ff4ce24b831b879~mv2.jpg
+
+projects-9.jpg  [Kartepe Cristal Hotel]
+  https://static.wixstatic.com/media/c19c76_427a7bbf62474f74968cb087499c7a3e.jpg/v1/fill/w_1200,h_684,al_c,q_80,enc_avif,quality_auto/c19c76_427a7bbf62474f74968cb087499c7a3e.jpg
