@@ -18,3 +18,14 @@ projects-8.jpg  [Sayaç Okuma Hizmetleri]
 
 projects-9.jpg  [Kartepe Cristal Hotel]
   https://static.wixstatic.com/media/c19c76_427a7bbf62474f74968cb087499c7a3e.jpg/v1/fill/w_1200,h_684,al_c,q_80,enc_avif,quality_auto/c19c76_427a7bbf62474f74968cb087499c7a3e.jpg
+
+--- Ek: dis kaynaklardan yerlestirilecekler ---
+
+elektrik-sayaci.jpg  [Elektrik Sayacı]
+  https://www.makel.com.tr/download/images/1_7524438593.jpg
+
+su-sayaci.jpg  [Su Sayacı]
+  https://upload.wikimedia.org/wikipedia/commons/8/84/Su_sayac%C4%B1-0101.jpg
+
+yenilenebilir-enerji.jpg  [Yenilenebilir Enerji]
+  https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&q=80
