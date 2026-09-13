@@ -1,0 +1,7 @@
+# Gorseller ve statik varliklar: 1 yil tarayici onbellegi
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Derlenen CSS/JS (dosya adlari icerik-damgali, guvenle sonsuz onbellek)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
