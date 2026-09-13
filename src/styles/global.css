@@ -1665,3 +1665,8 @@ iframe { max-width: 100%; }
 .form-status.err { color: #c0392b; }
 .form-status.bekliyor { color: var(--ink-soft, #4A5878); }
 .btn-submit:disabled { opacity: .6; cursor: wait; }
+
+
+/* Erisilebilirlik: slider noktalarinin dokunma alani (gorsel degismez) */
+.slider-dot { position: relative; }
+.slider-dot::after { content: ""; position: absolute; inset: -10px; }
