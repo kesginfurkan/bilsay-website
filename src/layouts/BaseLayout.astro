@@ -345,14 +345,16 @@ window.addEventListener('load', function() {
             file:    'Lütfen PDF veya Word formatında bir özgeçmiş seçin.',
             size:    'Dosya boyutu 5 MB sınırını aşıyor.',
             sending: 'Başvurunuz gönderiliyor, lütfen bekleyin…',
-            ok:      'Başvurunuz alındı! En kısa sürede değerlendirip size dönüş yapacağız.' },
+            ok:      'Başvurunuz alındı! En kısa sürede değerlendirip size dönüş yapacağız.',
+            err:     'Gönderim başarısız oldu. Lütfen tekrar deneyin veya özgeçmişinizi hfkesgin@skyenerji.com adresine iletin.' },
       en: { empty:   'Please fill in all required fields.',
             invalid: 'Please enter a valid email address.',
             phone:   'Please enter a valid phone number.',
             file:    'Please choose a CV in PDF or Word format.',
             size:    'File size exceeds the 5 MB limit.',
             sending: 'Submitting your application, please wait…',
-            ok:      'Application received! We will review it and get back to you shortly.' }
+            ok:      'Application received! We will review it and get back to you shortly.',
+            err:     'Submission failed. Please try again or email your CV to hfkesgin@skyenerji.com.' }
     };
     function dil() { return document.documentElement.lang === 'en' ? 'en' : 'tr'; }
     function mesaj(tip, anahtar) {
@@ -384,10 +386,25 @@ window.addEventListener('load', function() {
       if (UZANTILAR.indexOf(uzanti) === -1) { e.preventDefault(); mesaj('err', 'file'); return; }
       if (dosya.size > 5 * 1024 * 1024) { e.preventDefault(); mesaj('err', 'size'); return; }
 
-      /* Dogrulama gecti: klasik gonderim devam eder (CV eki boylece tasinir).
-         FormSubmit islemi bitirince kullaniciyi _next adresiyle siteye geri getirir. */
+      /* Dogrulama gecti: ARKA PLANDA gonder - sayfa hic yenilenmez.
+         (multipart POST tarayicida "basit istek" sayilir; klasik uc nokta
+          dosya ekini isler, yaniti okumamiza gerek yoktur.) */
+      e.preventDefault();
+      var veri = new FormData(form); /* sifirlamadan ONCE yakala */
+
       mesaj('bekliyor', 'sending');
       buton.disabled = true;
+
+      /* Istek yoldayken alanlar temizlensin (istenen deneyim) */
+      form.reset();
+      dosyaKutu.classList.remove('secili');
+      dosyaMetin.textContent = dil() === 'en' ? 'Click to choose a file' : 'Dosya seçmek için tıklayın';
+      dosyaMetin.setAttribute('data-i18n', 'ca_cv_sec');
+
+      fetch(form.action, { method: 'POST', body: veri, mode: 'no-cors' })
+        .then(function () { mesaj('ok', 'ok'); })
+        .catch(function () { mesaj('err', 'err'); })
+        .finally(function () { buton.disabled = false; });
     });
 
     /* Gonderim sonrasi donus: basari mesajini goster ve ANINDA formda uyan */
