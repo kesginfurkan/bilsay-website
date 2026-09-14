@@ -329,7 +329,7 @@ window.addEventListener('load', function() {
     })();
   </script>
   <script is:inline>
-  /* ===== Kariyer formu: FormSubmit ile CV ekli basvuru ===== */
+  /* ===== Kariyer formu: dogrulama + klasik gonderim (CV eki icin) ===== */
   (function () {
     var form = document.getElementById('careerForm');
     if (!form) return;
@@ -344,17 +344,15 @@ window.addEventListener('load', function() {
             phone:   'Lütfen geçerli bir telefon numarası girin.',
             file:    'Lütfen PDF veya Word formatında bir özgeçmiş seçin.',
             size:    'Dosya boyutu 5 MB sınırını aşıyor.',
-            sending: 'Başvurunuz gönderiliyor…',
-            ok:      'Başvurunuz alındı! En kısa sürede değerlendirip size dönüş yapacağız.',
-            err:     'Gönderim başarısız oldu. Lütfen tekrar deneyin veya özgeçmişinizi hfkesgin@skyenerji.com adresine iletin.' },
+            sending: 'Başvurunuz gönderiliyor, lütfen bekleyin…',
+            ok:      'Başvurunuz alındı! En kısa sürede değerlendirip size dönüş yapacağız.' },
       en: { empty:   'Please fill in all required fields.',
             invalid: 'Please enter a valid email address.',
             phone:   'Please enter a valid phone number.',
             file:    'Please choose a CV in PDF or Word format.',
             size:    'File size exceeds the 5 MB limit.',
-            sending: 'Submitting your application…',
-            ok:      'Application received! We will review it and get back to you shortly.',
-            err:     'Submission failed. Please try again or email your CV to hfkesgin@skyenerji.com.' }
+            sending: 'Submitting your application, please wait…',
+            ok:      'Application received! We will review it and get back to you shortly.' }
     };
     function dil() { return document.documentElement.lang === 'en' ? 'en' : 'tr'; }
     function mesaj(tip, anahtar) {
@@ -373,42 +371,33 @@ window.addEventListener('load', function() {
     });
 
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
       var ad = form.querySelector('[name="name"]').value.trim();
       var eposta = form.querySelector('[name="email"]').value.trim();
       var telefon = form.querySelector('[name="phone"]').value.replace(/\D/g, '');
 
-      if (!ad) { mesaj('err', 'empty'); return; }
-      if (!EPOSTA.test(eposta)) { mesaj('err', 'invalid'); form.querySelector('[name="email"]').focus(); return; }
-      if (telefon.length < 10) { mesaj('err', 'phone'); form.querySelector('[name="phone"]').focus(); return; }
-      if (!dosyaGiris.files.length) { mesaj('err', 'file'); return; }
+      if (!ad) { e.preventDefault(); mesaj('err', 'empty'); return; }
+      if (!EPOSTA.test(eposta)) { e.preventDefault(); mesaj('err', 'invalid'); form.querySelector('[name="email"]').focus(); return; }
+      if (telefon.length < 10) { e.preventDefault(); mesaj('err', 'phone'); form.querySelector('[name="phone"]').focus(); return; }
+      if (!dosyaGiris.files.length) { e.preventDefault(); mesaj('err', 'file'); return; }
       var dosya = dosyaGiris.files[0];
       var uzanti = dosya.name.split('.').pop().toLowerCase();
-      if (UZANTILAR.indexOf(uzanti) === -1) { mesaj('err', 'file'); return; }
-      if (dosya.size > 5 * 1024 * 1024) { mesaj('err', 'size'); return; }
+      if (UZANTILAR.indexOf(uzanti) === -1) { e.preventDefault(); mesaj('err', 'file'); return; }
+      if (dosya.size > 5 * 1024 * 1024) { e.preventDefault(); mesaj('err', 'size'); return; }
 
+      /* Dogrulama gecti: klasik gonderim devam eder (CV eki boylece tasinir).
+         FormSubmit islemi bitirince kullaniciyi _next adresiyle siteye geri getirir. */
       mesaj('bekliyor', 'sending');
       buton.disabled = true;
-
-      /* Not: govde FormData oldugu icin Content-Type basligi ELLE eklenmez */
-      fetch('https://formsubmit.co/ajax/hfkesgin@skyenerji.com', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-      .then(function (r) { return r.json(); })
-      .then(function (veri) {
-        if (veri && (veri.success === true || veri.success === 'true')) {
-          mesaj('ok', 'ok');
-          form.reset();
-          dosyaKutu.classList.remove('secili');
-          dosyaMetin.textContent = dil() === 'en' ? 'Click to choose a file' : 'Dosya seçmek için tıklayın';
-          dosyaMetin.setAttribute('data-i18n', 'ca_cv_sec');
-        } else { mesaj('err', 'err'); }
-      })
-      .catch(function () { mesaj('err', 'err'); })
-      .finally(function () { buton.disabled = false; });
     });
+
+    /* Gonderim sonrasi donus: ?basvuru=ok ile gelindiyse basari mesajini goster */
+    if (new URLSearchParams(window.location.search).get('basvuru') === 'ok') {
+      mesaj('ok', 'ok');
+      /* adres cubugunu temizle ki yenilemede mesaj tekrarlanmasin */
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + '#kariyer');
+      }
+    }
   })();
   </script>
 </body>
