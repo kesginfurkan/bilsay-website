@@ -1698,3 +1698,21 @@ iframe { max-width: 100%; }
 .file-drop-icon { display: block; font-size: 26px; margin-bottom: 8px; }
 .file-drop-text { display: block; font-weight: 600; color: var(--navy); word-break: break-all; }
 .file-drop-hint { display: block; font-size: 12.5px; color: #7C8698; margin-top: 6px; }
+
+
+/* ===== KVKK onay kutusu ve footer baglantisi ===== */
+.kvkk-label {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; line-height: 1.6; color: var(--navy);
+  opacity: .85; cursor: pointer;
+}
+.kvkk-label input[type="checkbox"] {
+  width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0;
+  accent-color: var(--gold); cursor: pointer;
+}
+.kvkk-label a { color: var(--gold-dark, #A2761D); font-weight: 600; }
+.footer-kvkk {
+  font-size: 13px; text-decoration: underline;
+  text-underline-offset: 3px; opacity: .8;
+}
+.footer-kvkk:hover { opacity: 1; }

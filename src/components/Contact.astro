@@ -34,7 +34,13 @@
               <label for="cf-message" data-i18n="fl_msg">Mesajınızı giriniz</label>
               <textarea id="cf-message" name="message" data-i18n-ph="ph_msg" placeholder="Mesajınız" required></textarea>
             </div>
-            <button type="submit" class="btn-submit" data-i18n="btn_send">Gönder</button>
+            <div class="form-group kvkk-onay">
+            <label class="kvkk-label">
+              <input type="checkbox" id="cf-kvkk" required>
+              <span data-i18n="kvkk_onay">Kişisel verilerimin <a href="/kvkk" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında işlenmesini kabul ediyorum. *</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-submit" data-i18n="btn_send">Gönder</button>
             <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
