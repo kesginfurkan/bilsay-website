@@ -371,18 +371,21 @@ window.addEventListener('load', function() {
     });
 
     form.addEventListener('submit', function (e) {
-      var ad = form.querySelector('[name="name"]').value.trim();
-      var eposta = form.querySelector('[name="email"]').value.trim();
-      var telefon = form.querySelector('[name="phone"]').value.replace(/\D/g, '');
+      var ad = document.getElementById('ca-name').value.trim();
+      var eposta = document.getElementById('ca-email').value.trim();
+      var telefon = document.getElementById('ca-phone').value.replace(/\D/g, '');
 
       if (!ad) { e.preventDefault(); mesaj('err', 'empty'); return; }
-      if (!EPOSTA.test(eposta)) { e.preventDefault(); mesaj('err', 'invalid'); form.querySelector('[name="email"]').focus(); return; }
-      if (telefon.length < 10) { e.preventDefault(); mesaj('err', 'phone'); form.querySelector('[name="phone"]').focus(); return; }
+      if (!EPOSTA.test(eposta)) { e.preventDefault(); mesaj('err', 'invalid'); document.getElementById('ca-email').focus(); return; }
+      if (telefon.length < 10) { e.preventDefault(); mesaj('err', 'phone'); document.getElementById('ca-phone').focus(); return; }
       if (!dosyaGiris.files.length) { e.preventDefault(); mesaj('err', 'file'); return; }
       var dosya = dosyaGiris.files[0];
       var uzanti = dosya.name.split('.').pop().toLowerCase();
       if (UZANTILAR.indexOf(uzanti) === -1) { e.preventDefault(); mesaj('err', 'file'); return; }
       if (dosya.size > 5 * 1024 * 1024) { e.preventDefault(); mesaj('err', 'size'); return; }
+
+      /* Yanitla adresi: basvuranin e-postasi */
+      document.getElementById('ca-replyto').value = eposta;
 
       /* Dogrulama gecti: klasik gonderim devam eder (CV eki boylece tasinir).
          FormSubmit islemi bitirince kullaniciyi _next adresiyle siteye geri getirir. */
