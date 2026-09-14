@@ -384,21 +384,22 @@ window.addEventListener('load', function() {
       if (UZANTILAR.indexOf(uzanti) === -1) { e.preventDefault(); mesaj('err', 'file'); return; }
       if (dosya.size > 5 * 1024 * 1024) { e.preventDefault(); mesaj('err', 'size'); return; }
 
-      /* Yanitla adresi: basvuranin e-postasi */
-      document.getElementById('ca-replyto').value = eposta;
-
       /* Dogrulama gecti: klasik gonderim devam eder (CV eki boylece tasinir).
          FormSubmit islemi bitirince kullaniciyi _next adresiyle siteye geri getirir. */
       mesaj('bekliyor', 'sending');
       buton.disabled = true;
     });
 
-    /* Gonderim sonrasi donus: ?basvuru=ok ile gelindiyse basari mesajini goster */
+    /* Gonderim sonrasi donus: basari mesajini goster ve ANINDA formda uyan */
     if (new URLSearchParams(window.location.search).get('basvuru') === 'ok') {
       mesaj('ok', 'ok');
-      /* adres cubugunu temizle ki yenilemede mesaj tekrarlanmasin */
+      var kok = document.documentElement;
+      var eskiDavranis = kok.style.scrollBehavior;
+      kok.style.scrollBehavior = 'auto';           /* yumusak kaydirmayi gecici kapat */
+      form.scrollIntoView({ block: 'center' });    /* animasyonsuz isinlanma */
+      kok.style.scrollBehavior = eskiDavranis;
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', window.location.pathname + '#kariyer');
+        window.history.replaceState(null, '', window.location.pathname);
       }
     }
   })();

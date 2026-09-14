@@ -15,14 +15,13 @@
         <h3 data-i18n="car_form_h">İş Başvuru Formu</h3>
         <form id="careerForm" action="https://formsubmit.co/hfkesgin@skyenerji.com" method="POST" enctype="multipart/form-data" novalidate>
           <input type="hidden" name="_subject" value="skyenerji.com — Yeni İş Başvurusu">
-          <input type="hidden" name="_next" value="https://www.skyenerji.com/?basvuru=ok#kariyer">
+          <input type="hidden" name="_next" value="https://www.skyenerji.com/?basvuru=ok">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_replyto" id="ca-replyto" value="">
           <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off">
           <div class="form-group">
             <label for="ca-name" data-i18n="ca_name">Adınız Soyadınız *</label>
-            <input id="ca-name" type="text" name="Ad Soyad" data-i18n-ph="ca_ph_name" placeholder="Adınız Soyadınız" required>
+            <input id="ca-name" type="text" name="Aday" data-i18n-ph="ca_ph_name" placeholder="Adınız Soyadınız" required>
           </div>
           <div class="form-group">
             <label for="ca-email" data-i18n="ca_mail">E-posta adresiniz *</label>
@@ -39,7 +38,7 @@
               <span class="file-drop-text" id="fileDropText" data-i18n="ca_cv_sec">Dosya seçmek için tıklayın</span>
               <span class="file-drop-hint" data-i18n="ca_cv_hint">PDF veya Word (.doc / .docx) — en fazla 5 MB</span>
             </label>
-            <input id="ca-file" type="file" name="Özgeçmiş (CV)" accept=".pdf,.doc,.docx" class="hidden-field" required>
+            <input id="ca-file" type="file" name="attachment" accept=".pdf,.doc,.docx" class="hidden-field" required>
           </div>
           <button type="submit" class="btn-submit" data-i18n="ca_btn">Başvuruyu Gönder</button>
           <p id="careerStatus" class="form-status" role="status" aria-live="polite"></p>
