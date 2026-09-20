@@ -1,10 +1,23 @@
 ---
+/* Self-host fontlar: dis istek yok, render blokaji yok */
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/800.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/outfit/800.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
 import '../styles/global.css';
 const {
   baslik = 'Sky Enerji Mühendislik | İnşaat, Kentsel Dönüşüm ve Sayaç Okuma Hizmetleri',
   aciklama = "Sky Enerji (Sky Energy) — 2001'den beri İstanbul'da konut inşaatı, kentsel dönüşüm, elektrik-su-doğalgaz sayaç okuma hizmetleri ve yenilenebilir enerji danışmanlığı. Üsküdar merkezli güvenilir çözüm ortağınız.",
   canonical = 'https://www.skyenerji.com/',
   dil = 'tr',
+  ogGorsel = 'https://www.skyenerji.com/assets/projects-1.jpg',
+  ekSema = null,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -28,19 +41,22 @@ const {
   <!-- ===== Open Graph (Facebook, WhatsApp, LinkedIn paylaşımları) ===== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sky Enerji Mühendislik">
-  <meta property="og:title" content="Sky Enerji Mühendislik | İnşaat, Kentsel Dönüşüm ve Sayaç Okuma">
-  <meta property="og:description" content="2001'den beri İstanbul'da konut inşaatı, kentsel dönüşüm, sayaç okuma hizmetleri ve yenilenebilir enerji danışmanlığı.">
-  <meta property="og:url" content="https://www.skyenerji.com/">
-  <meta property="og:image" content="https://www.skyenerji.com/assets/projects-1.jpg">
+  <meta property="og:title" content={baslik}>
+  <meta property="og:description" content={aciklama}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogGorsel}>
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
 
   <!-- ===== Twitter Card ===== -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sky Enerji Mühendislik">
-  <meta name="twitter:description" content="İnşaat, kentsel dönüşüm, sayaç okuma ve yenilenebilir enerji hizmetleri — Üsküdar, İstanbul.">
-  <meta name="twitter:image" content="https://www.skyenerji.com/assets/projects-1.jpg">
+  <meta name="twitter:title" content={baslik}>
+  <meta name="twitter:description" content={aciklama}>
+  <meta name="twitter:image" content={ogGorsel}>
 
+  <meta name="theme-color" content="#102040">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="icon" type="image/png" href="/assets/logo.png">
 
   <!-- ===== Yapısal Veri: Google'a şirketi tanıtır ===== -->
@@ -69,9 +85,7 @@ const {
     "areaServed": ["İstanbul", "Kocaeli", "Sakarya", "Erzurum"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  {ekSema && <script type="application/ld+json" is:inline set:html={JSON.stringify(ekSema)} />}
 </head>
 <body>
   <slot />

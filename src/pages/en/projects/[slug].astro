@@ -11,11 +11,23 @@ export function getStaticPaths() {
 }
 
 const { proje } = Astro.props;
+const kanonik = `https://www.skyenerji.com/en/projects/${proje.slugEn}/`;
+const ekSema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.skyenerji.com/en/' },
+    { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.skyenerji.com/en/#projeler' },
+    { '@type': 'ListItem', position: 3, name: proje.en.ad, item: kanonik },
+  ],
+};
 ---
 <BaseLayout
   baslik={`${proje.en.ad} | Sky Enerji Engineering`}
   aciklama={proje.en.ozet}
-  canonical={`https://www.skyenerji.com/en/projects/${proje.slugEn}/`}
+  canonical={kanonik}
+  ogGorsel={`https://www.skyenerji.com${proje.kapak}`}
+  ekSema={ekSema}
   dil="en"
 >
   <ProjeDetay proje={proje} dil="en" />
