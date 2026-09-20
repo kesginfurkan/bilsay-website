@@ -34,7 +34,15 @@ const metin = dil === 'en'
   }
   .pd-ozet { color: var(--navy); opacity: .82; font-size: 17px; line-height: 1.75; max-width: 62ch; }
   .pd-cizgi { width: 90px; height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); margin: 22px 0 30px; }
-  .pd-kapak { width: 100%; border-radius: 14px; border: 1.5px solid rgba(200,146,44,0.5); display: block; }
+  .pd-kapak {
+    display: block; margin: 0 auto;
+    width: auto; max-width: 100%;
+    max-height: 620px;                /* dikey fotoğraflar taşmasın; kırpma yok */
+    border-radius: 14px; border: 1.5px solid rgba(200,146,44,0.5);
+    background: var(--off-white, #F6F5F0);
+  }
+  @media (max-width: 640px) { .pd-kapak { max-height: 480px; } }
+  .pd-galeri-izgara img { object-fit: contain; background: var(--off-white, #F6F5F0); }
   .pd-govde { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; margin-top: 40px; align-items: start; }
   .pd-metin p { color: var(--navy); opacity: .84; font-size: 15.8px; line-height: 1.85; margin-bottom: 18px; }
   .pd-kunye {
