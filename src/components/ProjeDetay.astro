@@ -42,7 +42,14 @@ const metin = dil === 'en'
     background: var(--off-white, #F6F5F0);
   }
   @media (max-width: 640px) { .pd-kapak { max-height: 480px; } }
-  .pd-galeri-izgara img { object-fit: contain; background: var(--off-white, #F6F5F0); }
+  /* Galeri: dikey/yatay fark etmeksizin duzenli izgara */
+  .pd-galeri-izgara img {
+    object-fit: cover;               /* kirpilmis fotograflarda bosluk birakmaz */
+    object-position: center;
+    background: var(--off-white, #F6F5F0);
+    transition: var(--transition);
+  }
+  .pd-galeri-izgara img:hover { transform: scale(1.02); }
   .pd-govde { display: grid; grid-template-columns: 1.55fr 1fr; gap: 44px; margin-top: 40px; align-items: start; }
   .pd-metin p { color: var(--navy); opacity: .84; font-size: 15.8px; line-height: 1.85; margin-bottom: 18px; }
   .pd-kunye {
