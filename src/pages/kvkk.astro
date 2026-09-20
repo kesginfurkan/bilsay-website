@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout>
 <style>
-  .kvkk-sayfa { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
-  .kvkk-ust { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+  .kvkk-sayfa { max-width: 880px; margin: 0 auto; padding: 48px 24px 88px; }
+  .kvkk-ust { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 44px; flex-wrap: wrap; }
   .kvkk-ust img { height: 64px; width: auto; }
   .kvkk-don {
     font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14.5px;
@@ -15,20 +15,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .kvkk-don:hover { border-color: var(--gold); background: rgba(200,146,44,0.08); }
   .kvkk-sayfa h1 {
     font-family: 'Playfair Display', serif; color: var(--navy);
-    font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin-bottom: 8px;
+    font-size: clamp(26px, 4vw, 38px); line-height: 1.22;
   }
-  .kvkk-cizgi { width: 90px; height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); margin: 14px 0 34px; }
+  .kvkk-cizgi { width: 90px; height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); margin: 16px 0 12px; }
+  .kvkk-tarih { font-size: 13px; opacity: .6; margin-bottom: 34px; }
   .kvkk-sayfa h2 {
     font-family: 'Outfit', sans-serif; color: var(--navy);
-    font-size: 19px; margin: 32px 0 10px;
+    font-size: 19px; margin: 36px 0 10px; scroll-margin-top: 130px;
   }
-  .kvkk-sayfa p, .kvkk-sayfa li { color: var(--navy); opacity: .82; font-size: 15.5px; line-height: 1.8; }
+  .kvkk-sayfa h3 { font-family: 'Outfit', sans-serif; color: var(--navy); font-size: 16px; margin: 20px 0 6px; opacity: .95; }
+  .kvkk-sayfa p, .kvkk-sayfa li, .kvkk-sayfa td { color: var(--navy); opacity: .84; font-size: 15.5px; line-height: 1.8; }
   .kvkk-sayfa ul { padding-left: 22px; margin: 8px 0; }
-  .kvkk-sayfa li { margin-bottom: 6px; }
+  .kvkk-sayfa li { margin-bottom: 7px; }
   .kvkk-sayfa a { color: var(--gold-dark, #A2761D); }
-  .kvkk-not {
-    margin-top: 40px; padding: 18px 20px; border: 1px dashed rgba(200,146,44,0.5);
-    border-radius: 10px; font-size: 13.5px; opacity: .75;
+  .kvkk-tablo-sar { overflow-x: auto; margin: 14px 0 6px; }
+  .kvkk-sayfa table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .kvkk-sayfa th {
+    background: var(--navy); color: #fff; font-family: 'Outfit', sans-serif;
+    font-size: 13.5px; font-weight: 600; text-align: left; padding: 11px 14px;
+  }
+  .kvkk-sayfa td { border-bottom: 1px solid var(--line, #E3E4E8); padding: 11px 14px; font-size: 14.5px; vertical-align: top; }
+  .kvkk-kutu {
+    margin-top: 14px; padding: 18px 20px; background: var(--off-white, #F6F5F0);
+    border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0;
   }
 </style>
 
@@ -38,55 +47,169 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <a class="kvkk-don" href="/">← Ana Sayfaya Dön</a>
   </div>
 
-  <h1>Kişisel Verilerin Korunması Hakkında Aydınlatma Metni</h1>
+  <h1>Kişisel Verilerin Korunması ve İşlenmesi Hakkında Aydınlatma Metni</h1>
   <div class="kvkk-cizgi"></div>
+  <p class="kvkk-tarih">Son güncelleme: Eylül 2026</p>
 
-  <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK")
-  uyarınca, veri sorumlusu sıfatıyla <strong>Sky Enerji Mühendislik Ltd. Şti.</strong>
-  ("Şirket") tarafından hazırlanmıştır.</p>
+  <p>Sky Enerji Mühendislik Ltd. Şti. ("<strong>Şirket</strong>" veya "<strong>Sky Enerji</strong>")
+  olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("<strong>KVKK</strong>") kapsamında
+  veri sorumlusu sıfatıyla, kişisel verilerinizin güvenliğine ve gizliliğine
+  büyük önem veriyoruz. İşbu Aydınlatma Metni, KVKK'nın 10. maddesi ve
+  Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar
+  Hakkında Tebliğ uyarınca, kişisel verilerinizin hangi amaçlarla işlendiği,
+  kimlere aktarılabileceği ve bu süreçteki haklarınız konusunda sizi
+  bilgilendirmek amacıyla hazırlanmıştır.</p>
 
-  <h2>1. Veri Sorumlusu</h2>
-  <p>Sky Enerji Mühendislik Ltd. Şti.<br>
-  Adres: Ahmediye Mah. Halk Caddesi No:49 Kat:1, Üsküdar / İstanbul 34672<br>
-  Telefon: 0 (216) 532 99 66 &nbsp;•&nbsp; E-posta: hfkesgin@skyenerji.com</p>
+  <h2 id="veri-sorumlusu">1. Veri Sorumlusunun Kimliği</h2>
+  <div class="kvkk-tablo-sar">
+    <table>
+      <tr><th style="width:34%">Unvan</th><td>Sky Enerji Mühendislik Ltd. Şti.</td></tr>
+      <tr><th>Adres</th><td>Ahmediye Mah. Halk Caddesi No:49 Kat:1, Üsküdar / İstanbul 34672</td></tr>
+      <tr><th>Telefon</th><td>0 (216) 532 99 66</td></tr>
+      <tr><th>E-posta</th><td>hfkesgin@skyenerji.com</td></tr>
+      <tr><th>İnternet sitesi</th><td>www.skyenerji.com</td></tr>
+    </table>
+  </div>
 
-  <h2>2. İşlenen Kişisel Veriler</h2>
-  <p>www.skyenerji.com adresindeki formlar aracılığıyla aşağıdaki kişisel
-  verileriniz işlenmektedir:</p>
+  <h2 id="veri-kategorileri">2. İşlenen Kişisel Veri Kategorileri</h2>
+  <p>Şirketimiz, internet sitesi üzerinden yalnızca sizin tarafınızdan
+  paylaşılan verileri işlemektedir:</p>
+
+  <h3>a) İletişim formu aracılığıyla</h3>
   <ul>
-    <li><strong>İletişim formu:</strong> ad soyad, e-posta adresi, mesaj içeriği</li>
-    <li><strong>İş başvuru formu:</strong> ad soyad, e-posta adresi, telefon
-    numarası ve özgeçmiş (CV) dosyanızda yer alan bilgiler</li>
+    <li><strong>Kimlik verisi:</strong> ad, soyad</li>
+    <li><strong>İletişim verisi:</strong> e-posta adresi</li>
+    <li><strong>İşlem/talep verisi:</strong> mesaj konusu ve içeriği</li>
   </ul>
 
-  <h2>3. İşleme Amaçları ve Hukuki Sebep</h2>
-  <p>Kişisel verileriniz; iletişim taleplerinizin yanıtlanması, iş
-  başvurularının değerlendirilmesi ve sizinle iletişime geçilmesi amaçlarıyla,
-  KVKK m.5/2 uyarınca ilgili kişinin talebine bağlı işlemlerin yerine
-  getirilmesi ve meşru menfaat hukuki sebeplerine dayanılarak işlenmektedir.</p>
+  <h3>b) İş başvuru (kariyer) formu aracılığıyla</h3>
+  <ul>
+    <li><strong>Kimlik verisi:</strong> ad, soyad</li>
+    <li><strong>İletişim verisi:</strong> e-posta adresi, telefon numarası</li>
+    <li><strong>Mesleki deneyim verisi:</strong> özgeçmiş (CV) dosyanızda yer
+    alan öğrenim durumu, iş tecrübesi, sertifika ve benzeri bilgiler</li>
+  </ul>
 
-  <h2>4. Aktarım</h2>
-  <p>Form gönderimlerinin e-posta olarak tarafımıza iletilmesi amacıyla,
-  verileriniz form altyapı hizmeti sağlayıcılarımız (Web3Forms, FormSubmit) ve
-  e-posta barındırma sağlayıcımız üzerinden aktarılmakta; bu hizmetlerin
-  sunucuları yurt dışında bulunabilmektedir. Verileriniz bunun dışında üçüncü
-  kişilerle paylaşılmaz, reklam veya pazarlama amacıyla kullanılmaz.</p>
+  <div class="kvkk-kutu">
+    <p style="margin:0"><strong>Özel nitelikli veri uyarısı:</strong> Sağlık
+    bilgisi, din, üyelik, ceza mahkûmiyeti, biyometrik veri gibi KVKK m.6
+    kapsamındaki özel nitelikli kişisel verilerinizi talep etmiyoruz.
+    Özgeçmişinizde bu tür bilgilere (örneğin fotoğraf, sağlık durumu,
+    askerlik veya dernek üyeliği) yer vermemenizi öneririz; paylaşmanız
+    hâlinde bu veriler değerlendirme dışı tutulur ve ilk fırsatta silinir.</p>
+  </div>
 
-  <h2>5. Saklama Süresi</h2>
-  <p>İletişim mesajları talebin sonuçlandırılması için gerekli süre boyunca;
-  iş başvuruları ise değerlendirme süreci ve makul bir aday havuzu süresi
-  (en fazla 1 yıl) boyunca saklanır, ardından silinir.</p>
+  <h2 id="amaclar">3. Kişisel Verilerin İşlenme Amaçları</h2>
+  <ul>
+    <li>İletişim taleplerinizin, soru ve önerilerinizin yanıtlanması</li>
+    <li>Talep etmeniz hâlinde hizmetlerimiz hakkında bilgi ve teklif sunulması</li>
+    <li>İş başvurunuzun alınması, açık pozisyonlara uygunluğunun değerlendirilmesi
+    ve işe alım süreçlerinin yürütülmesi</li>
+    <li>Başvuru süreci kapsamında sizinle iletişime geçilmesi ve
+    mülakat süreçlerinin planlanması</li>
+    <li>Hukuki yükümlülüklerimizin yerine getirilmesi ve olası
+    uyuşmazlıklarda delil teşkil etmesi</li>
+    <li>İnternet sitemizin güvenliğinin sağlanması ve kötüye kullanımın
+    (spam, otomatik form gönderimi) önlenmesi</li>
+  </ul>
 
-  <h2>6. Haklarınız</h2>
-  <p>KVKK'nın 11. maddesi kapsamında; kişisel verilerinizin işlenip
-  işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, düzeltme,
-  silme veya yok edilmesini isteme, aktarıldığı üçüncü kişileri bilme ve
-  zarara uğramanız hâlinde giderilmesini talep etme haklarına sahipsiniz.
-  Taleplerinizi <a href="mailto:hfkesgin@skyenerji.com">hfkesgin@skyenerji.com</a>
-  adresine iletebilirsiniz; başvurunuz en geç 30 gün içinde yanıtlanır.</p>
+  <h2 id="hukuki-sebep">4. Toplama Yöntemi ve Hukuki Sebepler</h2>
+  <p>Kişisel verileriniz, www.skyenerji.com adresindeki formlar aracılığıyla,
+  tamamen otomatik olmayan ya da kısmen otomatik yollarla, <strong>elektronik
+  ortamda</strong> ve yalnızca sizin iradenizle toplanmaktadır. Verileriniz
+  KVKK'nın 5. maddesinde düzenlenen şu hukuki sebeplere dayanılarak işlenir:</p>
+  <div class="kvkk-tablo-sar">
+    <table>
+      <tr><th style="width:42%">Hukuki sebep</th><th>İlgili süreç</th></tr>
+      <tr><td>m.5/2-c — Sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması</td><td>İş başvurusu değerlendirmesi, teklif ve hizmet görüşmeleri</td></tr>
+      <tr><td>m.5/2-ç — Hukuki yükümlülüğün yerine getirilmesi</td><td>Mevzuattan doğan saklama ve bilgilendirme yükümlülükleri</td></tr>
+      <tr><td>m.5/2-e — Bir hakkın tesisi, kullanılması veya korunması</td><td>Olası uyuşmazlıklarda kayıtların muhafazası</td></tr>
+      <tr><td>m.5/2-f — Meşru menfaat (temel hak ve özgürlüklere zarar vermemek kaydıyla)</td><td>İletişim taleplerinin yanıtlanması, aday havuzu oluşturulması, site güvenliği</td></tr>
+    </table>
+  </div>
 
-  <p class="kvkk-not">Bu metin genel bilgilendirme amacıyla hazırlanmıştır ve
-  hukuki danışmanlık yerine geçmez. Şirketinizin faaliyetlerine özel nihai
-  metnin bir hukuk danışmanınca gözden geçirilmesi önerilir.</p>
+  <h2 id="aktarim">5. Kişisel Verilerin Aktarılması</h2>
+  <p>Kişisel verileriniz; <strong>satılmaz, kiralanmaz ve reklam/pazarlama
+  amacıyla üçüncü kişilerle paylaşılmaz.</strong> Verileriniz yalnızca
+  aşağıdaki hâllerde ve KVKK'nın 8. ve 9. maddelerine uygun olarak aktarılır:</p>
+  <ul>
+    <li><strong>Hizmet sağlayıcılar (veri işleyenler):</strong> Form
+    gönderimlerinin tarafımıza e-posta olarak iletilmesi amacıyla form
+    altyapı sağlayıcılarımız ve internet sitemizin barındırıldığı bulut
+    altyapı sağlayıcımız. Bu hizmetlerin sunucuları yurt dışında
+    bulunabilmekte olup, aktarım yalnızca verinin tarafımıza iletilmesi
+    amacıyla ve teknik olarak zorunlu ölçüde gerçekleşmektedir.</li>
+    <li><strong>Yetkili kamu kurum ve kuruluşları:</strong> Kanunen bilgi
+    talep etmeye yetkili mercilerin usulüne uygun talepleri hâlinde,
+    yalnızca talep edilen kapsamda.</li>
+  </ul>
+
+  <h2 id="saklama">6. Saklama Süreleri</h2>
+  <div class="kvkk-tablo-sar">
+    <table>
+      <tr><th style="width:42%">Veri</th><th>Saklama süresi</th></tr>
+      <tr><td>İletişim formu kayıtları</td><td>Talebin sonuçlandırılmasını takiben en fazla 2 yıl</td></tr>
+      <tr><td>İş başvurusu ve özgeçmiş bilgileri</td><td>Başvuru tarihinden itibaren en fazla 1 yıl (aday havuzu süresi)</td></tr>
+    </table>
+  </div>
+  <p>Süre sonunda verileriniz silinir, yok edilir veya anonim hâle getirilir.
+  Dilediğiniz zaman süre dolmadan da silinmesini talep edebilirsiniz.</p>
+
+  <h2 id="guvenlik">7. Veri Güvenliğine İlişkin Tedbirler</h2>
+  <p>Şirketimiz, kişisel verilerinizin hukuka aykırı olarak işlenmesini ve
+  erişilmesini önlemek ile muhafazasını sağlamak amacıyla uygun güvenlik
+  düzeyini temin etmeye yönelik gerekli teknik ve idari tedbirleri
+  almaktadır. Bu kapsamda internet sitemizde iletişim SSL/TLS ile
+  şifrelenmekte, form verilerine yalnızca yetkili personel erişebilmekte
+  ve erişim yetkileri sınırlı tutulmaktadır.</p>
+
+  <h2 id="cerez">8. Çerezler</h2>
+  <p>İnternet sitemizde reklam, profilleme veya takip amaçlı çerez
+  kullanılmamaktadır. Site, yalnızca sayfanın düzgün çalışması için gerekli
+  olan teknik verileri kullanır; ziyaretçi istatistikleri çerez
+  kullanmayan, kişisel veri barındırmayan toplu (anonim) ölçüm yöntemiyle
+  elde edilmektedir.</p>
+
+  <h2 id="haklar">9. İlgili Kişi Olarak Haklarınız (KVKK m.11)</h2>
+  <p>Kişisel verilerinize ilişkin olarak:</p>
+  <ul>
+    <li>Kişisel verinizin işlenip işlenmediğini öğrenme,</li>
+    <li>İşlenmişse buna ilişkin bilgi talep etme,</li>
+    <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+    <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+    <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme,</li>
+    <li>KVKK m.7'de öngörülen şartlar çerçevesinde silinmesini veya yok
+    edilmesini isteme,</li>
+    <li>Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı
+    üçüncü kişilere bildirilmesini isteme,</li>
+    <li>Münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle
+    aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+    <li>Kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın
+    giderilmesini talep etme</li>
+  </ul>
+  <p>haklarına sahipsiniz.</p>
+
+  <h2 id="basvuru">10. Başvuru Yöntemi</h2>
+  <p>Haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve
+  Esasları Hakkında Tebliğ'e uygun olarak;</p>
+  <ul>
+    <li><strong>E-posta ile:</strong>
+    <a href="mailto:hfkesgin@skyenerji.com">hfkesgin@skyenerji.com</a>
+    adresine (sistemimizde kayıtlı e-posta adresinizden),</li>
+    <li><strong>Yazılı olarak:</strong> Ahmediye Mah. Halk Caddesi No:49 Kat:1,
+    Üsküdar / İstanbul adresine ıslak imzalı dilekçe ile</li>
+  </ul>
+  <p>iletebilirsiniz. Başvurunuzda ad-soyad, başvuru yazılı ise imza, T.C.
+  kimlik numarası, tebligata esas adres, varsa e-posta/telefon ve talep
+  konusunun bulunması gerekmektedir. Talepleriniz, niteliğine göre en kısa
+  sürede ve en geç <strong>30 gün</strong> içinde ücretsiz olarak
+  sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kurul'ca
+  belirlenen tarifedeki ücret talep edilebilir.</p>
+
+  <h2 id="degisiklik">11. Aydınlatma Metnindeki Değişiklikler</h2>
+  <p>Şirketimiz, işbu Aydınlatma Metni'nde mevzuat değişiklikleri veya
+  süreçlerindeki güncellemeler doğrultusunda değişiklik yapma hakkını saklı
+  tutar. Güncel metin her zaman bu sayfada yayımlanır ve yürürlük tarihi
+  belirtilir.</p>
 </div>
 </BaseLayout>
