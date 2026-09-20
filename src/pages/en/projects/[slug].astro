@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjeDetay from '../../../components/ProjeDetay.astro';
+import { projeler } from '../../../data/projeler.js';
+
+export function getStaticPaths() {
+  return projeler.map((proje) => ({
+    params: { slug: proje.slugEn },
+    props: { proje },
+  }));
+}
+
+const { proje } = Astro.props;
+---
+<BaseLayout
+  baslik={`${proje.en.ad} | Sky Enerji Engineering`}
+  aciklama={proje.en.ozet}
+  canonical={`https://www.skyenerji.com/en/projects/${proje.slugEn}/`}
+  dil="en"
+>
+  <ProjeDetay proje={proje} dil="en" />
+</BaseLayout>

@@ -1716,3 +1716,33 @@ iframe { max-width: 100%; }
   text-underline-offset: 3px; opacity: .8;
 }
 .footer-kvkk:hover { opacity: 1; }
+
+
+/* Dil dugmeleri artik baglanti: ayni gorunum korunur */
+.lang-switch a {
+  display: inline-block; text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba(200,146,44,0.55);
+  color: #ffffff !important;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 13.5px;
+  padding: 7px 14px; border-radius: 8px;
+  transition: var(--transition);
+}
+.lang-switch a:hover { border-color: var(--gold); }
+.lang-switch a.active {
+  background: var(--gold);
+  color: var(--navy) !important;
+  border-color: var(--gold);
+}
+
+
+/* Proje slaytlarinda detay baglantisi */
+.proje-detay-link {
+  display: inline-block; margin-top: 12px;
+  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px;
+  color: var(--gold); text-decoration: none;
+  border-bottom: 1px solid rgba(200,146,44,0.5);
+  padding-bottom: 2px; transition: var(--transition);
+}
+.proje-detay-link:hover { color: var(--gold-light, #E6BD63); border-color: var(--gold-light, #E6BD63); }
