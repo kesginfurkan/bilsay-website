@@ -36,7 +36,7 @@ const metin = dil === 'en'
   .pd-cizgi { width: 90px; height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold)); margin: 22px 0 30px; }
   .pd-kapak {
     display: block; margin: 0 auto;
-    width: auto; max-width: 100%;
+    width: auto; max-width: 100%; height: auto;
     max-height: 620px;                /* dikey fotoğraflar taşmasın; kırpma yok */
     border-radius: 14px; border: 1.5px solid rgba(200,146,44,0.5);
     background: var(--off-white, #F6F5F0);
@@ -68,9 +68,10 @@ const metin = dil === 'en'
   .pd-galeri h2 {
     font-family: 'Playfair Display', serif; color: var(--navy); font-size: 24px; margin-bottom: 18px;
   }
-  .pd-galeri-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .pd-galeri-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
   .pd-galeri-izgara img {
-    width: 100%; aspect-ratio: 4/3; object-fit: cover;
+    width: 100%; height: auto;        /* HTML width/height degerlerini gecersiz kilar */
+    aspect-ratio: 4 / 3; object-fit: cover;
     border-radius: 10px; border: 1px solid var(--line, #E3E4E8);
   }
   .pd-cta {
