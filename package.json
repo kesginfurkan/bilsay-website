@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/en-uret.mjs && node scripts/gorsel-optimize.mjs",
+    "build": "astro build && node scripts/en-uret.mjs && node scripts/gorsel-optimize.mjs && node scripts/guvenlik-basliklari.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
