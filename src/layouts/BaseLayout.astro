@@ -224,36 +224,6 @@ const {
     })();
   </script>
   <script is:inline>
-window.addEventListener('load', function() {
-      var logoImg = document.querySelector('.logo-group img');
-      if (!logoImg) return;
-      function removeBg(img) {
-        var canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        var ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        var data = imageData.data;
-        for (var i = 0; i < data.length; i += 4) {
-          var r = data[i], g = data[i+1], b = data[i+2];
-          var brightness = (r + g + b) / 3;
-          if (brightness > 215) {
-            var alpha = Math.max(0, Math.round((255 - brightness) * 3.5));
-            data[i+3] = alpha;
-          }
-        }
-        ctx.putImageData(imageData, 0, 0);
-        img.src = canvas.toDataURL('image/png');
-      }
-      if (logoImg.complete && logoImg.naturalWidth > 0) {
-        removeBg(logoImg);
-      } else {
-        logoImg.addEventListener('load', function() { removeBg(logoImg); });
-      }
-    });
-  </script>
-  <script is:inline>
 /* ===== TR/EN dil motoru ===== */
   (function () {
     var EN = {"nav_home": "Home", "nav_services": "Services", "nav_about": "About", "nav_projects": "Projects", "nav_contact": "Contact", "hero_badge": "✦ 30+ Years of Experience", "hero_h1": "We Build <em>Homes</em> Where<br>Life Feels at Ease", "hero_p": "Your trusted partner in construction, energy and engineering. We build quality living spaces.", "hero_cta": "Contact Us", "svc_label": "What We Do", "svc_title": "Our Services", "about_label": "Who We Are", "about_title": "About Us", "proj_label": "Our Portfolio", "proj_title": "Our Projects", "ref_label": "Trusted Partners", "ref_title": "References", "contact_label": "Get in Touch", "contact_title": "Contact", "s1_h": "Pre-Construction Planning", "s1_p": "We deliver professional solutions for urban renewal and land-for-flat residential and commercial construction in Istanbul and surrounding provinces. We carry out revenue-sharing projects under Law No. 6306 and manage the entire process with our official certifications.", "s2_h": "Architectural Modelling", "s2_p": "After the draft design, we refine the project through detailing, models, material and colour selections — and bring it to life.", "s3_h": "Construction Management", "s3_p": "Our technical team provides professional management until construction is complete and every home and office is delivered to its owner.", "s4_h": "Meter Reading", "s4_p": "We carry out electricity, water and natural gas meter reading, billing, disconnection-reconnection, installation-removal, calibration and work-order processes with professional field teams.", "s5_h": "Renewable Energy", "s5_p": "We offer consultancy, feasibility, survey and contracting services in hydro, solar, wind, biomass and related fields.", "ai_p1": "Since <strong><span class=\"countup\" data-count=\"1995\">1995</span></strong> we have successfully delivered numerous projects in the <strong>energy</strong> and <strong>construction</strong> sectors.", "ai_p2": "While growing steadily in construction, we entered the energy sector in <strong><span class=\"countup\" data-count=\"2010\">2010</span></strong> and continue to develop our services with the same commitment to quality — aiming to create lasting value for society with every work we deliver.", "val_h": "Our Values", "chip1": "Integrity", "chip2": "Team Spirit", "chip3": "Innovation", "chip4": "Sustainability", "chip5": "Transparency", "chip6": "Excellence", "mis_h": "Our Mission", "mis_p": "To create lasting value for our stakeholders through the services we deliver, and to set an example of what is good and right.", "viz_h": "Our Vision", "viz_p": "We walk into the future with the strength of our past — because we have an ideal, and much to do to reach it.", "mtr_h": "Meter Reading Services", "mtr_p": "We carry out reading, billing, disconnection-reconnection, installation-removal and calibration of electricity, water and natural gas meters with our professional field teams.", "m_gas": "NATURAL GAS", "m_elec": "ELECTRICITY", "m_water": "WATER", "st1": "Qualified Staff", "st2": "Vehicles", "st3": "Founded", "st4": "Entered Energy Sector", "pr1_h": "Hamidiye Residences", "pr1_p": "A modern housing project under urban renewal in Ataşehir Esatpaşa: 128 flats, underground parking, an outdoor pool, a Turkish bath and 20,000 m² of construction area.", "pr2_h": "Meter Reading Services", "pr2_p": "We provide meter reading, billing and calibration services for İSKİ, Palmet Group (İzmit, Gebze and Erzurum natural gas distributions) and Sakarya Electricity (SEDAŞ) with our professional teams.", "pr3_h": "Kartepe Cristal Hotel", "pr3_p": "We completed the structural works of this five-star, 150-room hotel with 28,000 m² of construction area in İzmit Kartepe and delivered it to its investor.", "pr4_h": "Sema Apartment, Bulgurlu", "pr4_p": "A modern residential project completed in Üsküdar's Bulgurlu district — realised with refined architectural details, quality materials and meticulous workmanship.", "form_h": "Contact Form", "fl_name": "Your name", "fl_mail": "Your email *", "fl_subj": "Subject", "fl_msg": "Your message", "ph_name": "Full name", "ph_mail": "Email address", "ph_subj": "Subject", "ph_msg": "Your message", "btn_send": "Send", "office_h": "Head Office", "foot": "© 2026 Bilsay Enerji Mühendislik Ltd. Şti. — All rights reserved.", "nav_career": "Careers", "car_label": "Join Our Team", "car_title": "Careers", "car_p": "Would you like to work with the Bilsay Enerji family? Fill in your details and upload your CV — your application will go directly to our HR team.", "car_form_h": "Job Application Form", "ca_name": "Full name *", "ca_ph_name": "Full name", "ca_mail": "Your email *", "ca_ph_mail": "Email address", "ca_phone": "Phone number *", "ca_ph_phone": "+90 5xx xxx xx xx", "ca_cv": "Your CV / Résumé *", "ca_cv_sec": "Click to choose a file", "ca_cv_hint": "PDF or Word (.doc / .docx) — max 5 MB", "ca_btn": "Submit Application", "kvkk_onay": "I consent to the processing of my personal data under the <a href=\"/kvkk\" target=\"_blank\" rel=\"noopener\">Personal Data Notice</a>. *", "foot_kvkk": "Personal Data Notice", "proj_detay": "View details →"};
