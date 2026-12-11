@@ -31,7 +31,7 @@ kok.querySelector('html').setAttribute('lang', 'en');
 
 const basliklar = {
   title: 'Bilsay Enerji Engineering | Construction, Urban Renewal & Meter Reading Services',
-  desc: 'Bilsay Enerji — residential construction, urban renewal, electricity-water-gas meter reading services and renewable energy consultancy in Istanbul since 2001. Based in Üsküdar.',
+  desc: 'Bilsay Enerji — residential construction, urban renewal, electricity-water-gas meter reading services and renewable energy consultancy in Istanbul since 1995. Based in Üsküdar.',
 };
 kok.querySelector('title').set_content(basliklar.title);
 

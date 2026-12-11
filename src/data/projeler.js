@@ -99,15 +99,15 @@ export const projeler = [
       kunye: [
         ['Hizmet bölgeleri', 'İstanbul, Kocaeli, Sakarya, Erzurum'],
         ['Başlangıç', '2014'],
-        ['Ekip', '250+ kalifiye personel'],
-        ['Araç filosu', '55+ hizmet aracı'],
+        ['Ekip', '300+ kalifiye personel'],
+        ['Araç filosu', '70+ hizmet aracı'],
         ['Kapsam', 'Doğalgaz · Elektrik · Su'],
         ['Durum', 'Devam ediyor'],
       ],
       paragraflar: [
         'Şirketimiz 2014 yılından bu yana, kamu kurumları ve özel dağıtım şirketleri adına abone sayaçlarına ilişkin saha operasyonlarını yürütmektedir. Hizmetlerimiz; endeksle okuma, faturalandırma ve fatura dağıtımı, borçtan dolayı kesme-açma, arızalı sayaç sökme-takma, kalibrasyon ve kayıp-kaçak kontrolü süreçlerinin tamamını kapsar.',
         'Halihazırda İSKİ Asya Bölgesi su sayaçları; Palmet Enerji Grubu bünyesindeki İzmit (İZGAZ), Gebze (Palgaz) ve Erzurum (Palen) doğalgaz yetki bölgeleri ile SEDAŞ kapsamında Kocaeli ve Sakarya illerindeki elektrik abone sayaçlarında hizmet vermekteyiz.',
-        'Operasyon; 250’yi aşkın eğitimli saha personeli ve 55’ten fazla hizmet aracıyla, mobil okuma cihazları üzerinden anlık veri aktarımı sağlanarak yürütülmektedir. Personelimiz iş güvenliği ve abone ilişkileri konularında düzenli eğitimlerden geçirilmekte, saha verileri kalite standartlarımız doğrultusunda çift kontrolden geçirilmektedir.',
+        'Operasyon; 300’ü aşkın eğitimli saha personeli ve 70’ten fazla hizmet aracıyla, mobil okuma cihazları üzerinden anlık veri aktarımı sağlanarak yürütülmektedir. Personelimiz iş güvenliği ve abone ilişkileri konularında düzenli eğitimlerden geçirilmekte, saha verileri kalite standartlarımız doğrultusunda çift kontrolden geçirilmektedir.',
       ],
     },
     en: {
@@ -117,15 +117,15 @@ export const projeler = [
       kunye: [
         ['Service regions', 'Istanbul, Kocaeli, Sakarya, Erzurum'],
         ['Since', '2014'],
-        ['Team', '250+ qualified field staff'],
-        ['Fleet', '55+ service vehicles'],
+        ['Team', '300+ qualified field staff'],
+        ['Fleet', '70+ service vehicles'],
         ['Scope', 'Natural gas · Electricity · Water'],
         ['Status', 'Ongoing'],
       ],
       paragraflar: [
         'Since 2014, our company has carried out field operations for subscriber meters on behalf of public institutions and private distribution companies. Our services cover the full cycle: index reading, billing and bill distribution, disconnection and reconnection for unpaid debts, replacement of faulty meters, calibration and loss-and-theft inspections.',
         'We currently serve water meters in the İSKİ Asian Region; natural gas licence areas of the Palmet Energy Group in İzmit (İZGAZ), Gebze (Palgaz) and Erzurum (Palen); and electricity subscriber meters in Kocaeli and Sakarya under SEDAŞ.',
-        'The operation is run by more than 250 trained field staff and over 55 service vehicles, with real-time data transfer through mobile reading devices. Our personnel receive regular training in occupational safety and subscriber relations, and field data is double-checked in line with our quality standards.',
+        'The operation is run by more than 300 trained field staff and over 70 service vehicles, with real-time data transfer through mobile reading devices. Our personnel receive regular training in occupational safety and subscriber relations, and field data is double-checked in line with our quality standards.',
       ],
     },
   },

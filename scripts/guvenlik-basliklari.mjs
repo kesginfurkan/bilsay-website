@@ -45,7 +45,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",          // Astro kapsamli stilleri satir ici uretir
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self' https://api.web3forms.com https://formsubmit.co https://cloudflareinsights.com",
+  "connect-src 'self' https://formsubmit.co https://cloudflareinsights.com",
   "form-action 'self' https://formsubmit.co",  // kariyer formu klasik gonderim
   "frame-src https://maps.google.com https://www.google.com",
   "frame-ancestors 'none'",                    // clickjacking korumasi
