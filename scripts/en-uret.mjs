@@ -30,8 +30,8 @@ for (const el of kok.querySelectorAll('[data-i18n-ph]')) {
 kok.querySelector('html').setAttribute('lang', 'en');
 
 const basliklar = {
-  title: 'Sky Enerji Engineering | Construction, Urban Renewal & Meter Reading Services',
-  desc: 'Sky Enerji (Sky Energy) — residential construction, urban renewal, electricity-water-gas meter reading services and renewable energy consultancy in Istanbul since 2001. Based in Üsküdar.',
+  title: 'Bilsay Enerji Engineering | Construction, Urban Renewal & Meter Reading Services',
+  desc: 'Bilsay Enerji — residential construction, urban renewal, electricity-water-gas meter reading services and renewable energy consultancy in Istanbul since 2001. Based in Üsküdar.',
 };
 kok.querySelector('title').set_content(basliklar.title);
 
@@ -40,10 +40,10 @@ const ayarla = (sec, attr, deger) => {
   if (el) el.setAttribute(attr, deger);
 };
 ayarla('meta[name="description"]', 'content', basliklar.desc);
-ayarla('link[rel="canonical"]', 'href', 'https://www.skyenerji.com/en/');
+ayarla('link[rel="canonical"]', 'href', 'https://bilsayenerji.com/en/');
 ayarla('meta[property="og:title"]', 'content', basliklar.title);
 ayarla('meta[property="og:description"]', 'content', basliklar.desc);
-ayarla('meta[property="og:url"]', 'content', 'https://www.skyenerji.com/en/');
+ayarla('meta[property="og:url"]', 'content', 'https://bilsayenerji.com/en/');
 ayarla('meta[property="og:locale"]', 'content', 'en_US');
 ayarla('meta[property="og:locale:alternate"]', 'content', 'tr_TR');
 ayarla('meta[name="twitter:title"]', 'content', basliklar.title);
@@ -57,7 +57,7 @@ if (enLink) enLink.classList.add('active');
 
 /* 5) Kariyer formu donus adresi EN sayfaya isaret etsin (JS kapali yedek yol) */
 const next = kok.querySelector('input[name="_next"]');
-if (next) next.setAttribute('value', 'https://www.skyenerji.com/en/?basvuru=ok');
+if (next) next.setAttribute('value', 'https://bilsayenerji.com/en/?basvuru=ok');
 
 /* 5b) Proje detay baglantilari EN rotalarina isaret etsin */
 const slugEsleme = {

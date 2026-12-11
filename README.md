@@ -1,6 +1,6 @@
-# Sky Energy — Kurumsal Web Sitesi
+# Bilsay Enerji — Kurumsal Web Sitesi
 
-Sky Enerji Mühendislik Ltd. Şti. kurumsal web sitesi.
+Bilsay Enerji Mühendislik Ltd. Şti. kurumsal web sitesi.
 [Astro](https://astro.build) ile geliştirilmiştir; statik olarak derlenir ve
 Cloudflare Pages üzerinde yayınlanmak üzere tasarlanmıştır.
 
@@ -53,7 +53,7 @@ npm run preview  # üretim çıktısını yerelde test et
    - Build command: `npm run build`
    - Build output directory: `dist`
 4. Deploy sonrası `*.pages.dev` test adresi verilir. Özel alan adı
-   (skyenerji.com) Pages → Custom domains bölümünden bağlanır.
+   (bilsayenerji.com) Pages → Custom domains bölümünden bağlanır.
 
 Her `git push` sonrası site otomatik olarak yeniden derlenip yayınlanır.
 

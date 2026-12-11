@@ -110,13 +110,14 @@
 
     .logo-group{
       display: flex;
-      align-items: stretch;
+      align-items: center;
+      align-self: center;
       gap: 0;
     }
 
     /* LOGO IMAGE SIZE CONTROL – navbar’a tam oturur, üst/alt boşluk yok */
     .logo-group img{
-      height: 120px;
+      height: 76px;
       width: auto;
       object-fit: contain;
       object-position: left center;
@@ -124,8 +125,6 @@
       margin: 0;
       padding: 0;
       background: transparent;
-      transform: scale(1.45);
-      transform-origin: 30% center;
     }
 
     /* TEXT ALIGNMENT */
@@ -871,7 +870,7 @@
     @media (max-width: 480px) {
       .navbar-inner { height: 72px; padding: 0 16px; }
       .mobile-menu { top: 72px; }
-      .logo-group img { height: 62px; }
+      .logo-group img { height: 46px; }
       .logo-text { font-size: 13px; }
       .logo-text span { font-size: 10px; }
       .about-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1595,7 +1594,7 @@ iframe { max-width: 100%; }
 /* --- 900px alti: tablet - bar inceltilir, logo oranlanir --- */
 @media (max-width: 900px) {
   .navbar-inner { height: 92px; }
-  .logo-group img { height: 92px; }
+  .logo-group img { height: 62px; }
   .mobile-menu { top: 92px; }
   .navbar-logo-section { padding: 0 18px; }
   .about-stats-row { margin-bottom: 44px; }
@@ -1613,7 +1612,7 @@ iframe { max-width: 100%; }
 /* --- 520px alti: telefon --- */
 @media (max-width: 520px) {
   .navbar-inner { height: 72px !important; padding: 0 12px 0 0; }
-  .logo-group img { height: 64px; }
+  .logo-group img { height: 46px; }
   .navbar-logo-section { padding: 0 12px; }
   .mobile-menu { top: 72px !important; }
   .lang-switch { gap: 6px; margin-right: 6px; }
@@ -1642,7 +1641,7 @@ iframe { max-width: 100%; }
 @media (max-width: 380px) {
   .hero h1 { font-size: 31px; }
   .hero p { font-size: 15px; }
-  .logo-group img { height: 56px; }
+  .logo-group img { height: 40px; }
   .lang-switch .ls-sep { display: none; }
   .lang-switch { gap: 4px; }
   .section { padding: 56px 14px; }
