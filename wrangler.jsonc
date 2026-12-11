@@ -5,5 +5,11 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Alan adlari: her deploy'da Worker'a custom domain olarak baglanir
+  // (DNS kaydi ve SSL sertifikasi Cloudflare tarafindan otomatik olusturulur).
+  "routes": [
+    { "pattern": "bilsayenerji.com", "custom_domain": true },
+    { "pattern": "www.bilsayenerji.com", "custom_domain": true }
+  ]
 }
