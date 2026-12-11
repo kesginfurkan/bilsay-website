@@ -2,7 +2,7 @@
 
 Bilsay Enerji Mühendislik Ltd. Şti. kurumsal web sitesi.
 [Astro](https://astro.build) ile geliştirilmiştir; statik olarak derlenir ve
-Cloudflare Pages üzerinde yayınlanmak üzere tasarlanmıştır.
+Cloudflare Workers (Static Assets) üzerinde yayınlanır.
 
 ## Proje Yapısı
 
@@ -43,19 +43,22 @@ npm run preview  # üretim çıktısını yerelde test et
 - **Renkler:** `src/styles/global.css` başındaki `:root` değişkenlerinden
   yönetilir (lacivert `--navy: #102040`, altın `--gold: #c8922c`).
 
-## Cloudflare Pages ile Yayınlama
+## Yayınlama (Cloudflare Workers)
 
-1. Bu klasörü bir GitHub deposuna yükleyin.
-2. Cloudflare panelinde **Workers & Pages → Create → Pages →
-   Connect to Git** ile depoyu seçin.
-3. Ayarlar:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-4. Deploy sonrası `*.pages.dev` test adresi verilir. Özel alan adı
-   (bilsayenerji.com) Pages → Custom domains bölümünden bağlanır.
+Site, Cloudflare'de **bilsay-website** adlı Worker projesi olarak yayınlanır
+ve bu GitHub deposuna bağlıdır (Workers Builds).
 
-Her `git push` sonrası site otomatik olarak yeniden derlenip yayınlanır.
+- Ayar dosyası: `wrangler.jsonc` — derlenen `dist/` klasörünü statik site
+  olarak yayınlar. İçindeki `name`, Cloudflare'deki proje adıyla aynı olmalıdır.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Production branch: `main`
+- Alan adları: `bilsayenerji.com`, `www.bilsayenerji.com`
+  (Cloudflare → bilsay-website → Domains)
+
+`main` dalına yapılan her `git push` sonrası site otomatik olarak derlenip
+canlıya alınır. Diğer dallar yalnızca önizleme sürümü oluşturur. Derleme
+durumu ve logları Cloudflare → bilsay-website → Deployments altında görülür.
 
 ## Yapılacaklar
 
