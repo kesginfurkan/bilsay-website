@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers (Static Assets) ayarlari.
+  // "name", Cloudflare'deki proje adiyla ayni olmali.
+  "name": "bilsay-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
